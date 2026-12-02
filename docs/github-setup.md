@@ -55,6 +55,9 @@ Pashapashi **Variables** tab:
 
 ## 6. Prothom run
 
+0. (Optional) **Import Products** → **Run workflow** — storefront theke
+   `data/products.json` refresh kore. Content Agent o roj post er age nijei
+   sync kore, tai ei step charao cholbe.
 1. **Actions** tab → workflow enable korar prompt ashle **I understand, enable**
 2. **Content Agent** → **Run workflow**
 3. Log dekho: `DRY RUN - not publishing` ar caption
@@ -76,7 +79,8 @@ Er por schedule nijei cholbe:
 
 | Workflow | Somoy (Dhaka) |
 |---|---|
-| Content Agent | roj 10:30 |
+| Import Products | manual |
+| Content Agent | roj 10:30 (age product sync) |
 | Reply Agent | proti 15 min |
 | Weekly Report | Soptahbar 12:00 |
 | Token Health Check | Sombar 09:00 |

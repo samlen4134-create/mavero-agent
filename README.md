@@ -13,6 +13,7 @@ draft dekhe thik lagle ekta variable flip kore live korbe.
 
 | Agent | Kaj | Kokhon chole |
 |---|---|---|
+| Import | Storefront theke product, dam, chhobi update kore | Content er age + manual |
 | Content | Product list theke ekta product niye post lekhe, publish kore | Roj 10:30 (Dhaka) |
 | Reply | Notun comment pore reply draft kore (ba publish kore) | Proti 15 minute |
 | Analytics | Saptahik report: kon post bhalo chollo, keno | Soptahbar 12:00 |
@@ -51,6 +52,7 @@ agents/
   graph.py                  Facebook Graph API client
   memory.py                 JSON store (atomic writes)
   metrics.py                engagement score
+  import_products.py        Zatiq storefront theke product sync
   content.py                daily post
   reply.py                  comment reply / draft
   approve.py                outbox theke reply publish
@@ -64,7 +66,7 @@ data/
   outbox.json               pending reply drafts (auto)
   drafts/                   dry-run drafts (auto)
 reports/                    weekly + ads reports (auto)
-.github/workflows/          5 ta schedule
+.github/workflows/           schedule + manual workflows
 docs/                       step-by-step setup
 ```
 
@@ -87,12 +89,17 @@ pages:
   - id: "1234567890"       # tomar page id
     name: "My Page"
     niche: "handmade jewellery"
+    import_url: "https://mavero.zatiq.app"   # optional: auto product sync
 ```
 
 Page id na janle: `https://graph.facebook.com/v27.0/me/accounts?access_token=TOKEN`
 (khana theke `"id"` copy koro).
 
-`data/products.json` e tomar asol product bosao. `image_url` dile photo post hobe,
+`import_url` dile Content Agent roj age storefront er sitemap + product JSON-LD
+theke `data/products.json` nijei update kore (naam, dam, chhobi, description).
+Manual refresh: **Actions → Import Products → Run workflow**.
+
+`data/products.json` hateo bhorte paro. `image_url` dile photo post hobe,
 na dile text post.
 
 **Step B — GitHub secrets** (Settings → Secrets and variables → Actions)

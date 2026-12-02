@@ -30,6 +30,13 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Sync products from storefront
+        run: |
+          set -o pipefail
+          mkdir -p data/logs
+          python -m agents.import_products 2>&1 | tee data/logs/import.log \
+            || echo "[import] WARNING: sync failed; using existing products.json"
+
       - name: Write and publish one post
         env:
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}

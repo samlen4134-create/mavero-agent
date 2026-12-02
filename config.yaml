@@ -64,5 +64,7 @@ pages:
     language: en
     niche: "general online store with everyday products"
     products_file: data/products.json
+    # Zatiq storefront: sitemap + JSON-LD theke product auto-import hoy
+    import_url: "https://mavero.zatiq.app"
     # Optional per-page tone; falls back to brand.voice
     voice: "warm, human, a little playful"

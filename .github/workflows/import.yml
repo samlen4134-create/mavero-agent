@@ -1,0 +1,40 @@
+name: Import Products
+
+# Refresh data/products.json from the storefront on demand.
+# The daily Content Agent also syncs automatically before it writes a post.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # Same group as Content Agent so the two never push at the same time.
+  group: content-agent
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Import products
+        run: |
+          set -o pipefail
+          mkdir -p data/logs
+          python -m agents.import_products 2>&1 | tee data/logs/import.log
+
+      - if: always()
+        uses: ./.github/actions/commit-memory

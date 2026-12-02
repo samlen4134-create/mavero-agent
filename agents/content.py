@@ -139,10 +139,15 @@ def run_page(cfg: dict, user: Graph, page: dict, history: dict, tz: ZoneInfo) ->
     else:
         page_client = Graph(user.page_token(page_id), cfg["graph_version"])
         image_url = (product.get("image_url") or "").strip()
+        post_id = None
         if image_url:
-            result = page_client.create_photo_post(page_id, message, image_url)
-            post_id = result.get("post_id") or result.get("id")
-        else:
+            try:
+                result = page_client.create_photo_post(page_id, message, image_url)
+                post_id = result.get("post_id") or result.get("id")
+            except GraphError as exc:
+                # A broken/blocked image URL should not cost the whole day's post.
+                print(f"[{page['name']}] Photo post failed ({exc}); falling back to text post.")
+        if post_id is None:
             result = page_client.create_text_post(page_id, message)
             post_id = result.get("id")
         entry["post_id"] = post_id
