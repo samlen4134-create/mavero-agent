@@ -1,3 +1,24 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "id": "1381134315093322-20261202152624",
+      "status": "pending",
+      "page_id": "1381134315093322",
+      "page_name": "Mavero",
+      "product_id": "1667881",
+      "product_name": "Xiaomi - Xiaomi ENCHEN Boost 2 Trimmer - Trimmer",
+      "price": "1500 BDT",
+      "product_url": "https://mavero.zatiq.app/products/xiaomi-xiaomi-enchen-boost-2-trimmer-trimmer-1667881",
+      "image_url": "https://assets.zatiqeasy.com/easy/uploads/23936/inventories/e7/00/images-43-10627200269810555/original.jpg",
+      "caption": "Ready for a fresh look without leaving the house? The Xiaomi ENCHEN Boost 2 Hair Trimmer is here to help you keep your hairstyle neat and tidy with zero fuss. Whether you are doing quick touch-ups between barber visits or maintaining your routine at home, this compact and user-friendly trimmer makes grooming feel like a breeze. It is comfortable to hold, easy to store, and perfect for whenever your hair needs a little pick-me-up. Grab yours today for just 1500 BDT.\n\nOrder now: https://mavero.zatiq.app/products/xiaomi-xiaomi-enchen-boost-2-trimmer-trimmer-1667881",
+      "message": "Ready for a fresh look without leaving the house? The Xiaomi ENCHEN Boost 2 Hair Trimmer is here to help you keep your hairstyle neat and tidy with zero fuss. Whether you are doing quick touch-ups between barber visits or maintaining your routine at home, this compact and user-friendly trimmer makes grooming feel like a breeze. It is comfortable to hold, easy to store, and perfect for whenever your hair needs a little pick-me-up. Grab yours today for just 1500 BDT.\n\nOrder now: https://mavero.zatiq.app/products/xiaomi-xiaomi-enchen-boost-2-trimmer-trimmer-1667881\n\n#Mavero #XiaomiTrimmer #HomeGrooming",
+      "hashtags": "#Mavero #XiaomiTrimmer #HomeGrooming",
+      "angle": "at-home grooming ease",
+      "created_at": "2026-12-02T15:26:24+00:00",
+      "edit_count": 0,
+      "issue_number": 1,
+      "issue_url": "https://github.com/samlen4134-create/mavero-agent/issues/1",
+      "issue_created_at": "2026-12-02T15:26:26+00:00"
+    }
+  ]
 }
