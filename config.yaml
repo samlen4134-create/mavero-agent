@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------------
+# Facebook Page Agent - main configuration
+#
+# Secrets (tokens, API keys) NEVER go in this file.
+# They live in GitHub: Settings -> Secrets and variables -> Actions.
+# ---------------------------------------------------------------------------
+
+timezone: Asia/Dhaka
+# Set this to the Graph API version you see in Graph API Explorer.
+graph_version: v23.0
+
+ai:
+  model: gemini-2.5-flash
+  language: en
+  temperature: 0.8
+  max_output_tokens: 1024
+
+posting:
+  # true = write a draft only, never publish. Flip with repo variable DRY_RUN=0.
+  dry_run: true
+  posts_per_day: 1
+  min_hours_between_posts: 20
+
+reply:
+  enabled: true
+  # false = AI writes drafts into data/outbox.json, a human publishes them.
+  auto_reply: false
+  lookback_days: 14
+  max_per_run: 5
+  max_per_day: 10
+  max_reply_chars: 400
+  skip_words:
+    - "scam"
+    - "fake"
+    - "lottery"
+    - "crypto giveaway"
+    - "free money"
+
+analytics:
+  lookback_days: 7
+  top_n: 3
+
+ads:
+  currency: BDT
+  min_budget: 300
+  max_budget: 1500
+  lookback_days: 30
+
+brand:
+  voice: "friendly, practical, no hype"
+  banned_claims:
+    - "cure"
+    - "guaranteed"
+    - "100%"
+    - "cheapest"
+
+# ---------------------------------------------------------------------------
+# One entry per Facebook Page. To scale to more pages/brands/languages,
+# copy a block and change the values. Same code, no code changes.
+# ---------------------------------------------------------------------------
+pages:
+  - id: "REPLACE_WITH_PAGE_ID"
+    name: "My Page"
+    language: en
+    niche: "handmade jewellery"
+    products_file: data/products.json
+    # Optional per-page tone; falls back to brand.voice
+    voice: "warm, human, a little playful"

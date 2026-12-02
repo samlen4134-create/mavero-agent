@@ -1,0 +1,31 @@
+{
+  "products": [
+    {
+      "id": "p001",
+      "name": "Handmade Silver Ring",
+      "price": "1200 BDT",
+      "description": "Adjustable hand-hammered silver ring, made in small batches.",
+      "offer": "",
+      "url": "",
+      "image_url": ""
+    },
+    {
+      "id": "p002",
+      "name": "Brass Leaf Pendant",
+      "price": "950 BDT",
+      "description": "Lightweight brass pendant on a cotton cord, inspired by mango leaves.",
+      "offer": "Free delivery this week",
+      "url": "",
+      "image_url": ""
+    },
+    {
+      "id": "p003",
+      "name": "Custom Name Bracelet",
+      "price": "1500 BDT",
+      "description": "Hand-stamped name bracelet. Order in any Bangla or English name.",
+      "offer": "",
+      "url": "",
+      "image_url": ""
+    }
+  ]
+}
