@@ -17,6 +17,7 @@ korle tobe publish hobe.
 | Import | Storefront theke product, dam, chhobi update kore | Content er age + manual |
 | Content | Product niye post draft kore, approval issue khole | Roj 10:30 (Dhaka) |
 | Approve Post | Issue e `/approve` dile publish kore | Tomar comment er sathe |
+| Telegram Chat ID | Bot token check kore chat id ber kore | Manual (ekbar) |
 | Reply | Notun comment pore reply draft kore (ba publish kore) | Proti 15 minute |
 | Analytics | Saptahik report: kon post bhalo chollo, keno | Soptahbar 12:00 |
 | Ads | Top post er jonno boost proposal (budget soho) | Soptahbar 12:00 |
@@ -166,17 +167,21 @@ pathate chaile:
 
 1. Telegram e `@BotFather` ke message koro → `/newbot` → naam dao
 2. BotFather ekta **token** debe (jemon `123456:ABC...`)
-3. Tomar notun bot ke Telegram e khuje **Start** / `/start` pathao
-4. Chat id ber korte browser e kholo:
-   `https://api.telegram.org/bot<TOKEN>/getUpdates`
-   (`result[0].message.chat.id` number ta copy koro)
-5. GitHub → Settings → Secrets and variables → Actions:
-   - Secret `TELEGRAM_BOT_TOKEN` = BotFather er token
-   - Variable `TELEGRAM_CHAT_ID` = tomar chat id
+3. GitHub → **Settings → Secrets and variables → Actions → Secrets**:
+   Secret `TELEGRAM_BOT_TOKEN` = oi token
+4. Tomar notun bot ke Telegram e khuje kholo → **Start** / `/start` pathao
+5. GitHub → **Actions → Telegram Chat ID → Run workflow**
+   Log e tomar chat id dekhabe, ar jodi message na pao tokhon ki korte hobe setao bolbe
+6. (Optional) **Variables** tab e `TELEGRAM_CHAT_ID` = oi id.
+   Na dileo cholbe — Content Agent nijei bot er chat khuje nibe.
 
 Tarpor Content Agent notun post draft korle Telegram e issue link pathabe. Reply
 kintu GitHub Issue e `/approve` diye korte hobe — Telegram shudhu notification,
 approval surface na.
+
+> `getUpdates` browser e khule kaj na korle: URL e `<TOKEN>` likho na — asol token
+> bosao. Ar bot ke `/start` na pathale Telegram kono chat dekhay na. Ei dui ta
+> jinis er jonnoi upore workflow ta dewa — seta nijei check kore tomake bole.
 
 ## Live kora
 

@@ -86,13 +86,18 @@ kore, ar `data/history.json` update kore.
 ### Telegram notification (optional)
 
 1. Telegram e `@BotFather` → `/newbot` → bot token nao
-2. Bot ke `/start` pathao
-3. `https://api.telegram.org/bot<TOKEN>/getUpdates` kholo → `chat.id` copy koro
-4. GitHub Secret `TELEGRAM_BOT_TOKEN` = token
-5. GitHub Variable `TELEGRAM_CHAT_ID` = chat id
+2. GitHub Secret `TELEGRAM_BOT_TOKEN` = oi token
+3. Bot ke Telegram e `/start` pathao
+4. **Actions → Telegram Chat ID → Run workflow** — log e chat id dekhabe
+5. (Optional) GitHub Variable `TELEGRAM_CHAT_ID` = oi id; na dileo Content
+   Agent nijei chat khuje nibe
 
 Ei notification e shudhu issue link thakbe. Approve/edit kintu GitHub Issue e
 comment kore korte hobe — Telegram shudhu alert, approval surface na.
+
+`/getUpdates` browser e khule kaj na korle URL e placeholder `<TOKEN>` boshiye
+dekhcho kina ar bot ke `/start` pathiyecho kina check koro. Workflow ta nijei
+dui ta check kore tomake bole.
 
 ## 8. Live
 
@@ -108,6 +113,7 @@ Er por schedule nijei cholbe:
 | Import Products | manual |
 | Content Agent | roj 10:30 (draft + approval issue) |
 | Approve Post | issue comment er sathe |
+| Telegram Chat ID | manual (ekbar) |
 | Reply Agent | proti 15 min |
 | Weekly Report | Soptahbar 12:00 |
 | Token Health Check | Sombar 09:00 |

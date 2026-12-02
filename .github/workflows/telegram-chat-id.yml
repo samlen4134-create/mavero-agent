@@ -1,0 +1,29 @@
+name: Telegram Chat ID
+
+# Run this once after adding the TELEGRAM_BOT_TOKEN secret.
+# It validates the token and prints every chat id that has messaged the bot.
+# Open https://t.me/<your_bot> and tap Start before running it.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Show chat id
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python -m agents.telegram_chat_id

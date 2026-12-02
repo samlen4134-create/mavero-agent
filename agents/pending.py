@@ -225,10 +225,42 @@ def close_issue(item: dict) -> None:
 # -- optional notifications ------------------------------------------------
 
 
+def _discover_telegram_chat(token: str) -> str | None:
+    """Fall back to the first chat that has messaged the bot.
+
+    This lets the setup work with only TELEGRAM_BOT_TOKEN: the user opens the
+    bot, taps Start, and the next Content Agent run finds the chat itself.
+    """
+    try:
+        resp = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=20)
+        payload = resp.json()
+    except (requests.RequestException, ValueError):
+        return None
+    if not payload.get("ok"):
+        return None
+    for update in payload.get("result", []):
+        message = (
+            update.get("message")
+            or update.get("edited_message")
+            or update.get("channel_post")
+            or {}
+        )
+        chat = message.get("chat") or {}
+        if chat.get("id") is not None:
+            return str(chat["id"])
+    return None
+
+
 def _notify_telegram(text: str) -> None:
     token = config.env("TELEGRAM_BOT_TOKEN")
-    chat_id = config.env("TELEGRAM_CHAT_ID")
-    if not (token and chat_id):
+    if not token:
+        return
+    chat_id = config.env("TELEGRAM_CHAT_ID") or _discover_telegram_chat(token)
+    if not chat_id:
+        print(
+            "[approval] Telegram token set but no chat found. "
+            "Open the bot in Telegram, tap Start, then run again."
+        )
         return
     try:
         resp = requests.post(

@@ -203,9 +203,9 @@ def main() -> None:
         assert [r["id"] for r in rows] == ["b", "a"], rows
 
         # --- repo files --------------------------------------------------
-        for name in ("content", "reply", "weekly", "token-check", "approve", "import", "post-approval"):
+        for name in ("content", "reply", "weekly", "token-check", "approve", "import", "post-approval", "telegram-chat-id"):
             yaml.safe_load((REAL_ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8"))
-        for module in ("content", "reply", "analytics", "ads", "token_check", "approve", "pending", "post_approval", "import_products"):
+        for module in ("content", "reply", "analytics", "ads", "token_check", "approve", "pending", "post_approval", "import_products", "telegram_chat_id"):
             __import__(f"agents.{module}")
 
         print("SMOKE TEST PASSED")
