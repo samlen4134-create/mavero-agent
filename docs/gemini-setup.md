@@ -1,4 +1,4 @@
-# Step 2 — Gemini API key
+﻿# Step 2 — Gemini API key
 
 1. [aistudio.google.com](https://aistudio.google.com) e Google account diye login
 2. **Get API key** (ba **API Keys**) e jao
@@ -12,7 +12,7 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 
 ## Model
 
-Default: `gemini-2.5-flash`. Bodlate chaile repo **Variable** `GEMINI_MODEL` set koro.
+Default: `gemini-3.5-flash-lite`. Bodlate chaile repo **Variable** `GEMINI_MODEL` set koro.
 
 Model name bhul hole error ashbe `model not found`. Thik naam dekhte:
 

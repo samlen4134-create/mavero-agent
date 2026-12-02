@@ -21,7 +21,7 @@ REAL_ROOT = Path(__file__).resolve().parent.parent
 CONFIG = {
     "timezone": "Asia/Dhaka",
     "graph_version": "v27.0",
-    "ai": {"model": "gemini-2.5-flash", "language": "en", "temperature": 0.8, "max_output_tokens": 512},
+    "ai": {"model": "gemini-3.5-flash-lite", "language": "en", "temperature": 0.8, "max_output_tokens": 512},
     "posting": {"dry_run": True, "posts_per_day": 1, "min_hours_between_posts": 20},
     "reply": {
         "enabled": True,

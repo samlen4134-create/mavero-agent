@@ -104,7 +104,7 @@ na dile text post.
 | `APP_ID` | Secret (optional) | token expiry check er jonno |
 | `APP_SECRET` | Secret (optional) | token expiry check er jonno |
 | `DRY_RUN` | Variable | `1` (draft) / `0` (live) |
-| `GEMINI_MODEL` | Variable (optional) | default `gemini-2.5-flash` |
+| `GEMINI_MODEL` | Variable (optional) | default `gemini-3.5-flash-lite` |
 | `GRAPH_VERSION` | Variable (optional) | default `v27.0` |
 | `FB_PAGE_ID` | Variable (optional) | config.yaml override |
 

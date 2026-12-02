@@ -39,7 +39,7 @@ def load() -> dict:
     posting["dry_run"] = _bool(env("DRY_RUN"), posting.get("dry_run", True))
 
     ai = cfg.setdefault("ai", {})
-    ai["model"] = env("GEMINI_MODEL") or ai.get("model", "gemini-2.5-flash")
+    ai["model"] = env("GEMINI_MODEL") or ai.get("model", "gemini-3.5-flash-lite")
     ai.setdefault("language", "en")
 
     cfg.setdefault("reply", {})

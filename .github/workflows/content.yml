@@ -39,6 +39,10 @@ jobs:
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
           DRY_RUN: ${{ vars.DRY_RUN }}
           FORCE: ${{ vars.FORCE }}
-        run: python -m agents.content
+        run: |
+          set -o pipefail
+          mkdir -p data/logs
+          python -m agents.content 2>&1 | tee data/logs/content.log
 
-      - uses: ./.github/actions/commit-memory
+      - if: always()
+        uses: ./.github/actions/commit-memory

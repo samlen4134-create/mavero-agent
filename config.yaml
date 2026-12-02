@@ -10,7 +10,7 @@ timezone: Asia/Dhaka
 graph_version: v27.0
 
 ai:
-  model: gemini-2.5-flash
+  model: gemini-3.5-flash-lite
   language: en
   temperature: 0.8
   max_output_tokens: 1024

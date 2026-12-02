@@ -36,13 +36,20 @@ jobs:
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
-        run: python -m agents.analytics
+        run: |
+          set -o pipefail
+          mkdir -p data/logs
+          python -m agents.analytics 2>&1 | tee data/logs/weekly.log
 
       - name: Build ads proposal
         env:
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
-        run: python -m agents.ads
+        run: |
+          set -o pipefail
+          mkdir -p data/logs
+          python -m agents.ads 2>&1 | tee -a data/logs/weekly.log
 
-      - uses: ./.github/actions/commit-memory
+      - if: always()
+        uses: ./.github/actions/commit-memory

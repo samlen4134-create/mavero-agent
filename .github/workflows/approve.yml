@@ -41,6 +41,10 @@ jobs:
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
-        run: python -m agents.approve "${{ inputs.comment_id }}"
+        run: |
+          set -o pipefail
+          mkdir -p data/logs
+          python -m agents.approve "${{ inputs.comment_id }}" 2>&1 | tee data/logs/approve.log
 
-      - uses: ./.github/actions/commit-memory
+      - if: always()
+        uses: ./.github/actions/commit-memory

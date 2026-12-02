@@ -37,6 +37,10 @@ jobs:
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
-        run: python -m agents.reply
+        run: |
+          set -o pipefail
+          mkdir -p data/logs
+          python -m agents.reply 2>&1 | tee data/logs/reply.log
 
-      - uses: ./.github/actions/commit-memory
+      - if: always()
+        uses: ./.github/actions/commit-memory

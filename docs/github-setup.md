@@ -50,7 +50,7 @@ Pashapashi **Variables** tab:
 |---|---|---|
 | `DRY_RUN` | `1` | prothome draft only |
 | `GRAPH_VERSION` | `v27.0` | Explorer e je version dekho |
-| `GEMINI_MODEL` | (optional) | default `gemini-2.5-flash` |
+| `GEMINI_MODEL` | (optional) | default `gemini-3.5-flash-lite` |
 | `FB_PAGE_ID` | (optional) | config.yaml er page id override |
 
 ## 6. Prothom run
