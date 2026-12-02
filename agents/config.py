@@ -1,4 +1,4 @@
-"""Configuration loading. Secrets always come from environment variables."""
+﻿"""Configuration loading. Secrets always come from environment variables."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def load() -> dict:
     with open(ROOT / "config.yaml", encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh) or {}
 
-    cfg["graph_version"] = env("GRAPH_VERSION") or cfg.get("graph_version", "v23.0")
+    cfg["graph_version"] = env("GRAPH_VERSION") or cfg.get("graph_version", "v27.0")
     cfg.setdefault("timezone", "Asia/Dhaka")
 
     posting = cfg.setdefault("posting", {})

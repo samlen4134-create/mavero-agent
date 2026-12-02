@@ -1,4 +1,4 @@
-# Step 1 — Facebook Developer App + token
+﻿# Step 1 — Facebook Developer App + token
 
 Ei step ta shudhu **tumi** korte parbe. ~20-30 minute lage. Kono taka lage na.
 
@@ -64,7 +64,7 @@ Short-lived token diye schedule cholbe na. Sathe sathe exchange koro.
 **Browser e ei URL tao** (APP_ID, APP_SECRET, SHORT_TOKEN bodlao):
 
 ```
-https://graph.facebook.com/v23.0/oauth/access_token?grant_type=fb_exchange_token&client_id=APP_ID&client_secret=APP_SECRET&fb_exchange_token=SHORT_TOKEN
+https://graph.facebook.com/v27.0/oauth/access_token?grant_type=fb_exchange_token&client_id=APP_ID&client_secret=APP_SECRET&fb_exchange_token=SHORT_TOKEN
 ```
 
 Response:
@@ -83,7 +83,7 @@ Response:
 Browser e:
 
 ```
-https://graph.facebook.com/v23.0/me/accounts?access_token=LONG_TOKEN
+https://graph.facebook.com/v27.0/me/accounts?access_token=LONG_TOKEN
 ```
 
 `data` array te tomar page gulo thakbe — `"id"` ar `"name"` copy koro.
@@ -95,7 +95,7 @@ Ei `id` ta `config.yaml` er `pages[0].id` e bosao (ba GitHub variable `FB_PAGE_I
 Browser e (PAGE_ID ar TOKEN bodlao):
 
 ```
-https://graph.facebook.com/v23.0/PAGE_ID?fields=name,access_token&access_token=LONG_TOKEN
+https://graph.facebook.com/v27.0/PAGE_ID?fields=name,access_token&access_token=LONG_TOKEN
 ```
 
 `name` ar `access_token` — dutoi ashle sob thik. `access_token` ta ekhane

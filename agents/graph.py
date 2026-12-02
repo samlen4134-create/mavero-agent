@@ -1,4 +1,4 @@
-"""Minimal Facebook Graph API client."""
+﻿"""Minimal Facebook Graph API client."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ class Graph:
         self.token = token or config.env("FB_USER_TOKEN") or ""
         if not self.token:
             raise GraphError("FB_USER_TOKEN is not set")
-        self.version = version or config.env("GRAPH_VERSION") or "v23.0"
+        self.version = version or config.env("GRAPH_VERSION") or "v27.0"
         self.base = f"https://graph.facebook.com/{self.version}"
         self.session = requests.Session()
         self._page_tokens: dict[str, str] = {}

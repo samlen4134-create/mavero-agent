@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Facebook Page Agent - main configuration
 #
 # Secrets (tokens, API keys) NEVER go in this file.
@@ -7,7 +7,7 @@
 
 timezone: Asia/Dhaka
 # Set this to the Graph API version you see in Graph API Explorer.
-graph_version: v23.0
+graph_version: v27.0
 
 ai:
   model: gemini-2.5-flash
@@ -59,10 +59,10 @@ brand:
 # copy a block and change the values. Same code, no code changes.
 # ---------------------------------------------------------------------------
 pages:
-  - id: "REPLACE_WITH_PAGE_ID"
-    name: "My Page"
+  - id: "1381134315093322"
+    name: "Mavero"
     language: en
-    niche: "handmade jewellery"
+    niche: "small business"
     products_file: data/products.json
     # Optional per-page tone; falls back to brand.voice
     voice: "warm, human, a little playful"

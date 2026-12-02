@@ -1,4 +1,4 @@
-# Step 3 — GitHub repo + secrets
+﻿# Step 3 — GitHub repo + secrets
 
 ## 1. Repo banao
 
@@ -49,7 +49,7 @@ Pashapashi **Variables** tab:
 | Name | Value | Kano |
 |---|---|---|
 | `DRY_RUN` | `1` | prothome draft only |
-| `GRAPH_VERSION` | `v23.0` | Explorer e je version dekho |
+| `GRAPH_VERSION` | `v27.0` | Explorer e je version dekho |
 | `GEMINI_MODEL` | (optional) | default `gemini-2.5-flash` |
 | `FB_PAGE_ID` | (optional) | config.yaml er page id override |
 

@@ -1,4 +1,4 @@
-# Facebook Page Agent
+﻿# Facebook Page Agent
 
 Ekta Facebook Page chalate free stack: **Gemini** lekhe, **Graph API** post kore,
 **GitHub Actions** schedule kore, **repo-r JSON file** memory rakhe. Tomar computer
@@ -89,7 +89,7 @@ pages:
     niche: "handmade jewellery"
 ```
 
-Page id na janle: `https://graph.facebook.com/v23.0/me/accounts?access_token=TOKEN`
+Page id na janle: `https://graph.facebook.com/v27.0/me/accounts?access_token=TOKEN`
 (khana theke `"id"` copy koro).
 
 `data/products.json` e tomar asol product bosao. `image_url` dile photo post hobe,
@@ -105,7 +105,7 @@ na dile text post.
 | `APP_SECRET` | Secret (optional) | token expiry check er jonno |
 | `DRY_RUN` | Variable | `1` (draft) / `0` (live) |
 | `GEMINI_MODEL` | Variable (optional) | default `gemini-2.5-flash` |
-| `GRAPH_VERSION` | Variable (optional) | default `v23.0` |
+| `GRAPH_VERSION` | Variable (optional) | default `v27.0` |
 | `FB_PAGE_ID` | Variable (optional) | config.yaml override |
 
 **Step C — Workflow permission**
