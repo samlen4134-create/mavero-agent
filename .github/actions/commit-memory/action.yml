@@ -10,6 +10,7 @@ runs:
         set -euo pipefail
         git config user.name "agent-bot"
         git config user.email "agent-bot@users.noreply.github.com"
+        mkdir -p data reports
         git add -A data reports
         if git diff --staged --quiet; then
           echo "No memory changes to commit."
