@@ -38,7 +38,7 @@ jobs:
           python -m agents.import_products 2>&1 | tee data/logs/import.log \
             || echo "[import] WARNING: sync failed; using existing products.json"
 
-      - name: Write and publish one post
+      - name: Draft one post for approval
         env:
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
