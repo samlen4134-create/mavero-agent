@@ -128,6 +128,45 @@ def main() -> None:
         pending.save(queue)
         assert json.loads((root / "data" / "pending_posts.json").read_text(encoding="utf-8"))["posts"][0]["id"] == item["id"]
 
+        # --- approval notifications (Telegram) --------------------------
+        sent = []
+
+        class FakeResponse:
+            ok = True
+            status_code = 200
+            text = ""
+
+        class FakeRequests:
+            RequestException = Exception
+
+            @staticmethod
+            def post(url, **kwargs):
+                sent.append((url, kwargs))
+                return FakeResponse()
+
+            @staticmethod
+            def get(url, **kwargs):
+                sent.append((url, kwargs))
+                return FakeResponse()
+
+        real_requests = pending.requests
+        pending.requests = FakeRequests
+        os.environ["TELEGRAM_BOT_TOKEN"] = "123:abc"
+        os.environ["TELEGRAM_CHAT_ID"] = "42"
+        os.environ.pop("WHATSAPP_PHONE", None)
+        os.environ.pop("CALLMEBOT_API_KEY", None)
+        os.environ.pop("NOTIFY_WEBHOOK_URL", None)
+        item["issue_url"] = "https://github.com/o/r/issues/1"
+        pending.notify(item)
+        pending.requests = real_requests
+        os.environ.pop("TELEGRAM_BOT_TOKEN", None)
+        os.environ.pop("TELEGRAM_CHAT_ID", None)
+        telegram = [kw for url, kw in sent if "api.telegram.org" in url]
+        assert telegram, sent
+        assert "bot123:abc/sendMessage" in sent[0][0]
+        assert telegram[0]["json"]["chat_id"] == "42"
+        assert "issues/1" in telegram[0]["json"]["text"]
+
         # real posts today must block a second post
         history["posts"][0]["dry_run"] = False
         assert content.already_posted_today(history, "123456789012345", ZoneInfo("Asia/Dhaka"))

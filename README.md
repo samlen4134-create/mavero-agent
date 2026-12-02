@@ -116,12 +116,12 @@ na dile text post.
 | `GEMINI_API_KEY` | Secret | AI Studio key |
 | `APP_ID` | Secret (optional) | token expiry check er jonno |
 | `APP_SECRET` | Secret (optional) | token expiry check er jonno |
-| `CALLMEBOT_API_KEY` | Secret (optional) | WhatsApp notification er jonno |
+| `TELEGRAM_BOT_TOKEN` | Secret (optional) | Telegram notification er bot token |
 | `DRY_RUN` | Variable | `1` (draft) / `0` (approval queue) |
 | `GEMINI_MODEL` | Variable (optional) | default `gemini-3.5-flash-lite` |
 | `GRAPH_VERSION` | Variable (optional) | default `v27.0` |
 | `FB_PAGE_ID` | Variable (optional) | config.yaml override |
-| `WHATSAPP_PHONE` | Variable (optional) | CallMeBot number, country code soho |
+| `TELEGRAM_CHAT_ID` | Variable (optional) | tomar Telegram chat id |
 | `NOTIFY_WEBHOOK_URL` | Variable (optional) | generic notification webhook |
 
 **Step C — Workflow permission**
@@ -157,24 +157,26 @@ Issue e image preview, product, dam, puro caption thake. Approve korle
 `data/history.json` e post log hoy, issue close hoy.
 
 > GitHub Issue e comment korle GitHub nijei email/mobile notification dey.
-> WhatsApp notification chaile niche optional setup koro.
+> Telegram notification chaile niche optional setup koro.
 
-### WhatsApp notification (optional, free)
+### Telegram notification (optional, free)
 
-Ei step na korleo approval GitHub Issue e cholbe. WhatsApp e shudhu **review link**
+Ei step na korleo approval GitHub Issue e cholbe. Telegram e shudhu **review link**
 pathate chaile:
 
-1. WhatsApp e `+34 644 51 95 23` number ta contact e save koro
-2. Oi number e message pathao: `I allow callmebot to send me messages`
-3. Reply e ekta API key pabe
-4. GitHub → Settings → Secrets and variables → Actions:
-   - Secret `CALLMEBOT_API_KEY` = oi key
-   - Variable `WHATSAPP_PHONE` = tomar number, country code soho (jemon `8801...`)
+1. Telegram e `@BotFather` ke message koro → `/newbot` → naam dao
+2. BotFather ekta **token** debe (jemon `123456:ABC...`)
+3. Tomar notun bot ke Telegram e khuje **Start** / `/start` pathao
+4. Chat id ber korte browser e kholo:
+   `https://api.telegram.org/bot<TOKEN>/getUpdates`
+   (`result[0].message.chat.id` number ta copy koro)
+5. GitHub → Settings → Secrets and variables → Actions:
+   - Secret `TELEGRAM_BOT_TOKEN` = BotFather er token
+   - Variable `TELEGRAM_CHAT_ID` = tomar chat id
 
-Tarpor Content Agent notun post draft korle WhatsApp e issue link pathabe. Reply
-kintu GitHub Issue e `/approve` diye korte hobe — WhatsApp theke direct approve
-korte hole Messenger/WhatsApp webhook + free Cloudflare Worker lage (chaile
-porer step e add kora jabe).
+Tarpor Content Agent notun post draft korle Telegram e issue link pathabe. Reply
+kintu GitHub Issue e `/approve` diye korte hobe — Telegram shudhu notification,
+approval surface na.
 
 ## Live kora
 

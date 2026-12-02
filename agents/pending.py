@@ -225,10 +225,71 @@ def close_issue(item: dict) -> None:
 # -- optional notifications ------------------------------------------------
 
 
-def notify(item: dict) -> None:
-    """Send the review link to WhatsApp via CallMeBot or any generic webhook.
+def _notify_telegram(text: str) -> None:
+    token = config.env("TELEGRAM_BOT_TOKEN")
+    chat_id = config.env("TELEGRAM_CHAT_ID")
+    if not (token and chat_id):
+        return
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={
+                "chat_id": chat_id,
+                "text": text,
+                "disable_web_page_preview": False,
+            },
+            timeout=20,
+        )
+        if resp.ok:
+            print("[approval] Telegram notification sent.")
+        else:
+            print(f"[approval] Telegram notification failed: {resp.status_code} {resp.text[:200]}")
+    except requests.RequestException as exc:
+        print(f"[approval] Telegram notification failed: {exc}")
 
-    Both are optional. The GitHub Issue above is the actual approval surface.
+
+def _notify_callmebot(text: str) -> None:
+    # CallMeBot's free WhatsApp bot is often full and hides its number, so this
+    # is kept only as a best-effort fallback. Telegram is the reliable channel.
+    phone = config.env("WHATSAPP_PHONE")
+    api_key = config.env("CALLMEBOT_API_KEY")
+    if not (phone and api_key):
+        return
+    try:
+        resp = requests.get(
+            "https://api.callmebot.com/whatsapp.php",
+            params={"phone": phone, "text": text, "apikey": api_key},
+            timeout=20,
+        )
+        if resp.ok:
+            print("[approval] WhatsApp notification sent.")
+        else:
+            print(f"[approval] WhatsApp notification failed: {resp.status_code} {resp.text[:200]}")
+    except requests.RequestException as exc:
+        print(f"[approval] WhatsApp notification failed: {exc}")
+
+
+def _notify_webhook(text: str, url: str, item: dict) -> None:
+    webhook = config.env("NOTIFY_WEBHOOK_URL")
+    if not webhook:
+        return
+    try:
+        resp = requests.post(
+            webhook,
+            json={"text": text, "issue_url": url, "pending_id": item.get("id")},
+            timeout=20,
+        )
+        if not resp.ok:
+            print(f"[approval] Webhook notification failed: {resp.status_code} {resp.text[:200]}")
+    except requests.RequestException as exc:
+        print(f"[approval] Webhook notification failed: {exc}")
+
+
+def notify(item: dict) -> None:
+    """Send the review link to Telegram, CallMeBot, or any generic webhook.
+
+    All are optional and best-effort. The GitHub Issue is the actual approval
+    surface; these channels only tell you that a post is waiting.
     """
     url = item.get("issue_url") or ""
     if not url:
@@ -237,37 +298,12 @@ def notify(item: dict) -> None:
         f"{item.get('page_name', 'Facebook Page')}: new post needs approval\n"
         f"{item.get('product_name', '')} — {item.get('price', '')}\n"
         f"Review: {url}\n"
-        f"Reply /approve or /edit <caption> in the issue."
+        f"Approve with /approve in the issue."
     )
 
-    phone = config.env("WHATSAPP_PHONE")
-    api_key = config.env("CALLMEBOT_API_KEY")
-    if phone and api_key:
-        try:
-            resp = requests.get(
-                "https://api.callmebot.com/whatsapp.php",
-                params={"phone": phone, "text": text, "apikey": api_key},
-                timeout=20,
-            )
-            if resp.ok:
-                print("[approval] WhatsApp notification sent.")
-            else:
-                print(f"[approval] WhatsApp notification failed: {resp.status_code} {resp.text[:200]}")
-        except requests.RequestException as exc:
-            print(f"[approval] WhatsApp notification failed: {exc}")
-
-    webhook = config.env("NOTIFY_WEBHOOK_URL")
-    if webhook:
-        try:
-            resp = requests.post(
-                webhook,
-                json={"text": text, "issue_url": url, "pending_id": item.get("id")},
-                timeout=20,
-            )
-            if not resp.ok:
-                print(f"[approval] Webhook notification failed: {resp.status_code} {resp.text[:200]}")
-        except requests.RequestException as exc:
-            print(f"[approval] Webhook notification failed: {exc}")
+    _notify_telegram(text)
+    _notify_callmebot(text)
+    _notify_webhook(text, url, item)
 
 
 def as_dict(item: dict) -> dict[str, Any]:

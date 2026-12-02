@@ -41,7 +41,7 @@ Eta na korle agent `data/` ar `reports/` commit korte parbe na (`403` error).
 | `GEMINI_API_KEY` | Gemini key ([Step 2](gemini-setup.md)) |
 | `APP_ID` | (optional) app id, token expiry alert er jonno |
 | `APP_SECRET` | (optional) app secret |
-| `CALLMEBOT_API_KEY` | (optional) WhatsApp notification er jonno |
+| `TELEGRAM_BOT_TOKEN` | (optional) Telegram notification er bot token |
 
 ## 5. Variables
 
@@ -53,7 +53,7 @@ Pashapashi **Variables** tab:
 | `GRAPH_VERSION` | `v27.0` | Explorer e je version dekho |
 | `GEMINI_MODEL` | (optional) | default `gemini-3.5-flash-lite` |
 | `FB_PAGE_ID` | (optional) | config.yaml er page id override |
-| `WHATSAPP_PHONE` | (optional) | CallMeBot number, country code soho |
+| `TELEGRAM_CHAT_ID` | (optional) | tomar Telegram chat id |
 | `NOTIFY_WEBHOOK_URL` | (optional) | generic notification webhook |
 
 ## 6. Prothom run
@@ -83,16 +83,16 @@ Content Agent post kore dey na — **GitHub Issue** khole:
 Approve korle `Approve Post` workflow chole, Facebook e publish kore, issue close
 kore, ar `data/history.json` update kore.
 
-### WhatsApp notification (optional)
+### Telegram notification (optional)
 
-1. WhatsApp e `+34 644 51 95 23` save koro
-2. Oi number e `I allow callmebot to send me messages` pathao
-3. API key peye GitHub Secret `CALLMEBOT_API_KEY` e bosao
-4. Variable `WHATSAPP_PHONE` e tomar number dao (country code soho)
+1. Telegram e `@BotFather` → `/newbot` → bot token nao
+2. Bot ke `/start` pathao
+3. `https://api.telegram.org/bot<TOKEN>/getUpdates` kholo → `chat.id` copy koro
+4. GitHub Secret `TELEGRAM_BOT_TOKEN` = token
+5. GitHub Variable `TELEGRAM_CHAT_ID` = chat id
 
 Ei notification e shudhu issue link thakbe. Approve/edit kintu GitHub Issue e
-comment kore korte hobe — WhatsApp theke direct approve korte hole webhook +
-Cloudflare Worker lage.
+comment kore korte hobe — Telegram shudhu alert, approval surface na.
 
 ## 8. Live
 
