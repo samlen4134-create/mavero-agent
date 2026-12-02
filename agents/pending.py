@@ -126,8 +126,13 @@ def issue_body(item: dict) -> str:
     link = item.get("product_url") or ""
     link_line = f"[Product page]({link})" if link else "—"
     message = (item.get("message") or "").replace("```", "'''")
+    repo = config.env("GITHUB_REPOSITORY") or ""
+    owner = repo.split("/", 1)[0]
+    mention = f"@{owner} — " if owner else ""
     return f"""<!-- post-approval:{item.get('id')} -->
 ## Review this post before it goes live
+
+{mention}new post waiting for your approval.
 
 | | |
 |---|---|
@@ -173,11 +178,21 @@ def ensure_issue(item: dict) -> dict:
         print("[approval] GITHUB_TOKEN/GITHUB_REPOSITORY not set; pending post saved without an issue.")
         return item
 
-    resp = _api(
-        "POST",
-        "/issues",
-        json={"title": issue_title(item), "body": issue_body(item)},
-    )
+    repo = config.env("GITHUB_REPOSITORY") or ""
+    owner = repo.split("/", 1)[0]
+    payload = {"title": issue_title(item), "body": issue_body(item)}
+    if owner:
+        payload["assignees"] = [owner]
+
+    try:
+        resp = _api("POST", "/issues", json=payload)
+    except RuntimeError as exc:
+        if not owner:
+            raise
+        print(f"[approval] Could not assign the issue to @{owner}; creating it without an assignee. {exc}")
+        payload.pop("assignees", None)
+        resp = _api("POST", "/issues", json=payload)
+
     data = resp.json()
     item["issue_number"] = data.get("number")
     item["issue_url"] = data.get("html_url", "")
