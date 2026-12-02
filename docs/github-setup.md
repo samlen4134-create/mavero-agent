@@ -41,6 +41,7 @@ Eta na korle agent `data/` ar `reports/` commit korte parbe na (`403` error).
 | `GEMINI_API_KEY` | Gemini key ([Step 2](gemini-setup.md)) |
 | `APP_ID` | (optional) app id, token expiry alert er jonno |
 | `APP_SECRET` | (optional) app secret |
+| `CALLMEBOT_API_KEY` | (optional) WhatsApp notification er jonno |
 
 ## 5. Variables
 
@@ -52,6 +53,8 @@ Pashapashi **Variables** tab:
 | `GRAPH_VERSION` | `v27.0` | Explorer e je version dekho |
 | `GEMINI_MODEL` | (optional) | default `gemini-3.5-flash-lite` |
 | `FB_PAGE_ID` | (optional) | config.yaml er page id override |
+| `WHATSAPP_PHONE` | (optional) | CallMeBot number, country code soho |
+| `NOTIFY_WEBHOOK_URL` | (optional) | generic notification webhook |
 
 ## 6. Prothom run
 
@@ -60,27 +63,51 @@ Pashapashi **Variables** tab:
    sync kore, tai ei step charao cholbe.
 1. **Actions** tab → workflow enable korar prompt ashle **I understand, enable**
 2. **Content Agent** → **Run workflow**
-3. Log dekho: `DRY RUN - not publishing` ar caption
-4. `data/drafts/` e file commit hoyeche kina dekho
+3. `DRY_RUN=1` e log e `DRY RUN - not publishing` ashbe ar `data/drafts/` e file commit hobe
 
-Reply draft test:
+## 7. Approval mode (default)
 
-1. **Reply Agent** → **Run workflow**
-2. `data/outbox.json` kholo
-3. Pochhondo hole **Approve Reply** → `comment_id` paste koro
+`config.yaml` e `posting.require_approval: true` ache. Tai `DRY_RUN=0` korle
+Content Agent post kore dey na — **GitHub Issue** khole:
 
-## 7. Live
+1. **Issues** tab e `[Approval] Mavero — ...` issue khulo
+2. Image, product, dam, puro caption dekho
+3. Comment koro:
+
+| Comment | Result |
+|---|---|
+| `/approve` | Post publish hobe |
+| `/edit <notun caption>` | Caption bodlabe, issue update hobe, abar approval chabe |
+| `/reject` | Post bail hobe |
+
+Approve korle `Approve Post` workflow chole, Facebook e publish kore, issue close
+kore, ar `data/history.json` update kore.
+
+### WhatsApp notification (optional)
+
+1. WhatsApp e `+34 644 51 95 23` save koro
+2. Oi number e `I allow callmebot to send me messages` pathao
+3. API key peye GitHub Secret `CALLMEBOT_API_KEY` e bosao
+4. Variable `WHATSAPP_PHONE` e tomar number dao (country code soho)
+
+Ei notification e shudhu issue link thakbe. Approve/edit kintu GitHub Issue e
+comment kore korte hobe — WhatsApp theke direct approve korte hole webhook +
+Cloudflare Worker lage.
+
+## 8. Live
 
 1. **Settings → Variables → `DRY_RUN`** → `0`
-2. **Content Agent → Run workflow** — ebar sotti post hobe
-3. Page e check koro
+2. **Content Agent → Run workflow**
+3. **Issues** tab e giye `/approve`
+4. Page e check koro
 
 Er por schedule nijei cholbe:
 
 | Workflow | Somoy (Dhaka) |
 |---|---|
 | Import Products | manual |
-| Content Agent | roj 10:30 (age product sync) |
+| Content Agent | roj 10:30 (draft + approval issue) |
+| Approve Post | issue comment er sathe |
 | Reply Agent | proti 15 min |
 | Weekly Report | Soptahbar 12:00 |
 | Token Health Check | Sombar 09:00 |

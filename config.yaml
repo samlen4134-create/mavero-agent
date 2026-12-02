@@ -18,6 +18,9 @@ ai:
 posting:
   # true = write a draft only, never publish. Flip with repo variable DRY_RUN=0.
   dry_run: true
+  # true = before publishing, open a GitHub Issue and wait for /approve.
+  # false = old behaviour: publish immediately when dry_run is false.
+  require_approval: true
   posts_per_day: 1
   min_hours_between_posts: 20
 

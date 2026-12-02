@@ -22,7 +22,7 @@ CONFIG = {
     "timezone": "Asia/Dhaka",
     "graph_version": "v27.0",
     "ai": {"model": "gemini-3.5-flash-lite", "language": "en", "temperature": 0.8, "max_output_tokens": 512},
-    "posting": {"dry_run": True, "posts_per_day": 1, "min_hours_between_posts": 20},
+    "posting": {"dry_run": True, "require_approval": True, "posts_per_day": 1, "min_hours_between_posts": 20},
     "reply": {
         "enabled": True,
         "auto_reply": False,
@@ -67,7 +67,7 @@ def _setup_workspace(tmp: str) -> Path:
 
 
 def main() -> None:
-    from agents import analytics, brain, config, content, memory, metrics, reply
+    from agents import analytics, brain, config, content, memory, metrics, pending, reply
 
     os.environ["FB_USER_TOKEN"] = "dummy-token"
     os.environ["GEMINI_API_KEY"] = "dummy-key"
@@ -111,6 +111,23 @@ def main() -> None:
         assert "#handmade" in history["posts"][0]["message"]
         assert len(list((root / "data" / "drafts").glob("*.json"))) == 1
 
+        # --- pending approval queue -------------------------------------
+        queue = {"posts": []}
+        page_cfg = config.pages(cfg)[0]
+        item = pending.add(
+            queue,
+            page=page_cfg,
+            product={"id": "p1", "name": "Ring", "price": "100 BDT", "url": "", "image_url": ""},
+            caption="Draft caption",
+            message="Draft caption\n\n#handmade",
+            hashtags="#handmade",
+            angle="craft",
+        )
+        assert pending.pending_for_page(queue, page_cfg["id"]) is item
+        assert "/approve" in pending.issue_body(item)
+        pending.save(queue)
+        assert json.loads((root / "data" / "pending_posts.json").read_text(encoding="utf-8"))["posts"][0]["id"] == item["id"]
+
         # real posts today must block a second post
         history["posts"][0]["dry_run"] = False
         assert content.already_posted_today(history, "123456789012345", ZoneInfo("Asia/Dhaka"))
@@ -147,9 +164,9 @@ def main() -> None:
         assert [r["id"] for r in rows] == ["b", "a"], rows
 
         # --- repo files --------------------------------------------------
-        for name in ("content", "reply", "weekly", "token-check", "approve"):
+        for name in ("content", "reply", "weekly", "token-check", "approve", "import", "post-approval"):
             yaml.safe_load((REAL_ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8"))
-        for module in ("content", "reply", "analytics", "ads", "token_check", "approve"):
+        for module in ("content", "reply", "analytics", "ads", "token_check", "approve", "pending", "post_approval", "import_products"):
             __import__(f"agents.{module}")
 
         print("SMOKE TEST PASSED")

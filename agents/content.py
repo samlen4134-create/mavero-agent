@@ -6,7 +6,7 @@ import datetime as dt
 import sys
 from zoneinfo import ZoneInfo
 
-from . import brain, config, memory
+from . import brain, config, memory, pending
 from .graph import Graph, GraphError
 
 
@@ -90,6 +90,23 @@ Return JSON exactly in this shape:
 def run_page(cfg: dict, user: Graph, page: dict, history: dict, tz: ZoneInfo) -> bool:
     page_id = str(page["id"])
     posting = cfg["posting"]
+    require_approval = bool(posting.get("require_approval", True))
+    queue = pending.load()
+
+    if require_approval:
+        waiting = pending.pending_for_page(queue, page_id)
+        if waiting:
+            try:
+                if not waiting.get("issue_number"):
+                    pending.ensure_issue(waiting)
+                    pending.save(queue)
+            except RuntimeError as exc:
+                print(f"[{page['name']}] Pending post exists but its review issue failed: {exc}")
+            print(
+                f"[{page['name']}] SKIP: waiting for approval on "
+                f"issue #{waiting.get('issue_number', '?')} ({waiting.get('product_name', '')})."
+            )
+            return False
 
     if config.env("FORCE") != "1":
         if already_posted_today(history, page_id, tz):
@@ -136,6 +153,34 @@ def run_page(cfg: dict, user: Graph, page: dict, history: dict, tz: ZoneInfo) ->
     if entry["dry_run"]:
         print(f"[{page['name']}] DRY RUN - not publishing. Draft:\n{'-' * 60}\n{message}\n{'-' * 60}")
         memory.save(f"data/drafts/{page_id}-{dt.datetime.now(tz):%Y-%m-%d}.json", entry)
+        history.setdefault("posts", []).append(entry)
+        memory.trim_history(history)
+        memory.save(memory.HISTORY, history)
+    elif require_approval:
+        item = pending.add(
+            queue,
+            page=page,
+            product=product,
+            caption=caption,
+            message=message,
+            hashtags=hashtags,
+            angle=generated.get("angle", ""),
+        )
+        pending.save(queue)
+        try:
+            pending.ensure_issue(item)
+            pending.save(queue)
+            pending.notify(item)
+        except RuntimeError as exc:
+            pending.save(queue)
+            raise RuntimeError(
+                f"Post saved as pending, but the review issue could not be created: {exc}"
+            ) from exc
+        print(
+            f"[{page['name']}] APPROVAL REQUIRED - not publishing.\n"
+            f"{'-' * 60}\n{message}\n{'-' * 60}\n"
+            f"Review issue: {item.get('issue_url') or '(issue missing)'}"
+        )
     else:
         page_client = Graph(user.page_token(page_id), cfg["graph_version"])
         image_url = (product.get("image_url") or "").strip()
@@ -154,9 +199,9 @@ def run_page(cfg: dict, user: Graph, page: dict, history: dict, tz: ZoneInfo) ->
         entry["permalink"] = f"https://www.facebook.com/{post_id}" if post_id else ""
         print(f"[{page['name']}] Published: {entry['permalink']}")
 
-    history.setdefault("posts", []).append(entry)
-    memory.trim_history(history)
-    memory.save(memory.HISTORY, history)
+        history.setdefault("posts", []).append(entry)
+        memory.trim_history(history)
+        memory.save(memory.HISTORY, history)
     return True
 
 
@@ -172,6 +217,8 @@ def main() -> None:
 
     if posted and cfg["posting"].get("dry_run", True):
         print("\nDry run finished. Set repo variable DRY_RUN=0 to publish for real.")
+    elif posted and cfg["posting"].get("require_approval", True):
+        print("\nPost is waiting for approval. Open the GitHub issue and comment /approve or /edit <caption>.")
 
 
 if __name__ == "__main__":

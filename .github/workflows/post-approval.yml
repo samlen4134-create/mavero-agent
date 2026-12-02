@@ -1,0 +1,54 @@
+name: Approve Post
+
+# The Content Agent opens an issue titled "[Approval] ..." instead of posting.
+# Comment on that issue:
+#   /approve              publish it
+#   /edit <new caption>   change the caption, then ask again
+#   /reject               discard it
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: content-agent
+  cancel-in-progress: false
+
+jobs:
+  handle:
+    if: >-
+      github.event.issue.pull_request == null &&
+      startsWith(github.event.issue.title, '[Approval]') &&
+      github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Handle approval command
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+          DRY_RUN: ${{ vars.DRY_RUN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -o pipefail
+          mkdir -p data/logs
+          python -m agents.post_approval 2>&1 | tee data/logs/post-approval.log
+
+      - if: always()
+        uses: ./.github/actions/commit-memory
