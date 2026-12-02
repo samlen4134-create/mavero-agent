@@ -20,7 +20,8 @@ import requests
 from . import config, memory
 
 USER_AGENT = "MaveroAgent/1.0 (+https://github.com/samlen4134-create/mavero-agent)"
-TIMEOUT = 30
+TIMEOUT = 15
+MAX_PRODUCTS = 25
 
 
 def _get(url: str) -> str:
@@ -115,7 +116,7 @@ def main() -> None:
             continue
 
         products, skipped = [], []
-        for url in urls:
+        for url in urls[:MAX_PRODUCTS]:
             try:
                 item = parse_product(url)
                 product = to_product(url, item) if item else None
@@ -126,6 +127,8 @@ def main() -> None:
                 products.append(product)
             else:
                 skipped.append(url)
+        if len(urls) > MAX_PRODUCTS:
+            print(f"[import] {len(urls) - MAX_PRODUCTS} extra product URLs skipped (cap {MAX_PRODUCTS}).")
 
         if not products:
             print(f"[import] No products found for {site}; keeping the existing list.")

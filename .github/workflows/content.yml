@@ -32,6 +32,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Sync products from storefront
+        timeout-minutes: 4
         run: |
           set -o pipefail
           mkdir -p data/logs
@@ -39,6 +40,7 @@ jobs:
             || echo "[import] WARNING: sync failed; using existing products.json"
 
       - name: Draft one post for approval
+        timeout-minutes: 6
         env:
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
