@@ -62,7 +62,7 @@ pages:
   - id: "1381134315093322"
     name: "Mavero"
     language: en
-    niche: "small business"
+    niche: "general online store with everyday products"
     products_file: data/products.json
     # Optional per-page tone; falls back to brand.voice
     voice: "warm, human, a little playful"
